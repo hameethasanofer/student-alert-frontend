@@ -1,12 +1,12 @@
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_URL;
 
 export const api = {
-  // Students
   getStudents: async () => {
     const res = await fetch(`${API_BASE}/students`);
     if (!res.ok) throw new Error('Failed to fetch students');
     return res.json();
   },
+
   createStudent: async (data) => {
     const res = await fetch(`${API_BASE}/students`, {
       method: 'POST',
@@ -19,6 +19,7 @@ export const api = {
     }
     return res.json();
   },
+
   updateStudent: async (id, data) => {
     const res = await fetch(`${API_BASE}/students/${id}`, {
       method: 'PUT',
@@ -31,6 +32,7 @@ export const api = {
     }
     return res.json();
   },
+
   deleteStudent: async (id) => {
     const res = await fetch(`${API_BASE}/students/${id}`, {
       method: 'DELETE',
@@ -39,17 +41,18 @@ export const api = {
     return res.json();
   },
 
-  // Meetings
   getTodayMeetings: async () => {
     const res = await fetch(`${API_BASE}/meetings/today`);
-    if (!res.ok) throw new Error('Failed to fetch today\'s meetings');
+    if (!res.ok) throw new Error("Failed to fetch today's meetings");
     return res.json();
   },
+
   getStats: async () => {
     const res = await fetch(`${API_BASE}/meetings/stats`);
     if (!res.ok) throw new Error('Failed to fetch stats');
     return res.json();
   },
+
   updateMeetingStatus: async (id, status, rescheduledTime) => {
     const res = await fetch(`${API_BASE}/meetings/${id}/status`, {
       method: 'PUT',
@@ -62,6 +65,7 @@ export const api = {
     }
     return res.json();
   },
+
   getHistory: async (filters = {}) => {
     const params = new URLSearchParams();
     if (filters.studentId) params.append('studentId', filters.studentId);
@@ -74,12 +78,12 @@ export const api = {
     return res.json();
   },
 
-  // Holidays
   getHolidays: async () => {
     const res = await fetch(`${API_BASE}/holidays`);
     if (!res.ok) throw new Error('Failed to fetch holidays');
     return res.json();
   },
+
   addHoliday: async (data) => {
     const res = await fetch(`${API_BASE}/holidays`, {
       method: 'POST',
@@ -92,6 +96,7 @@ export const api = {
     }
     return res.json();
   },
+
   deleteHoliday: async (id) => {
     const res = await fetch(`${API_BASE}/holidays/${id}`, {
       method: 'DELETE',
